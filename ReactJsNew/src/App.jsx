@@ -1,27 +1,29 @@
-
+import { Route, Routes } from 'react-router-dom';
 import './App.css';
+import Mainlayout from './pages/Mainlayout';
 import Home from './Pages/Home';
 import About from './Pages/About';
 import Contact from './Pages/Contact';
-import NotFound from './Pages/NotFound';
-import { Routes, Route } from 'react-router-dom';
-import Header from './Pages/Header';
-import ProductDetail from './Pages/ProductDetail';
-import Products from './Pages/Products';
+import Notfound from './Pages/Notfound';
+import Profile from './Pages/Dashboard/Profile';
+import Settings from './Pages/Dashboard/Settings';
+import Dashboardlayout from './pages/Dashboard/Dashboardlayout';
 
 function App() {
   return (
-    <div>
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:id" element={<ProductDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </div>
+    <Routes>
+      <Route path="/" element={<Mainlayout />} >
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="Dashboard" element={<Dashboardlayout />}>
+          <Route path="Profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+          <Route path="*" element={< Notfound />} />
+      </Route>
+    </Routes>
+
   );
 }
 

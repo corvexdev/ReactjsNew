@@ -1,0 +1,20 @@
+h1{
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+nav {
+    background-color: #f8f8f8;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+link {
+    text-decoration: none;
+    color: #333;
+    margin: 0 10px;
+}
